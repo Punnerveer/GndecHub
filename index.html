@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GNDEC Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero__text">
+      <p class="tag">GNDEC NAVIGATION HUB</p>
+      <h1>One clean gateway for all GNDEC web pages</h1>
+      <p class="subtitle">
+        Browse official portals, departments, and library resources quickly.
+        Save your own custom links and keep everything in one place.
+      </p>
+      <div class="hero__meta">
+        <span id="siteCount">0 Links</span>
+        <span>Works on desktop + mobile</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <input id="searchInput" type="search" placeholder="Search by name, category or URL..." />
+      <div id="categoryFilters" class="chips"></div>
+    </section>
+
+    <section class="card-panel add-link-panel">
+      <h2>Add Custom Link</h2>
+      <form id="customLinkForm" class="form-grid">
+        <input id="customTitle" type="text" placeholder="Title (e.g., Semester Notes)" required />
+        <input id="customUrl" type="url" placeholder="https://example.com" required />
+        <select id="customCategory">
+          <option value="Custom">Custom</option>
+          <option value="Academic">Academic</option>
+          <option value="Departments">Departments</option>
+          <option value="Library">Library</option>
+          <option value="Utility">Utility</option>
+        </select>
+        <button type="submit">Save Link</button>
+      </form>
+      <p class="hint">Custom links are saved in your browser storage.</p>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>All Links</h2>
+        <p id="resultsMeta"></p>
+      </div>
+      <div id="linksGrid" class="links-grid"></div>
+    </section>
+  </main>
+
+  <template id="linkCardTemplate">
+    <article class="link-card">
+      <div class="link-card__top">
+        <span class="pill"></span>
+        <button class="delete-btn" title="Delete custom link" aria-label="Delete custom link">Delete</button>
+      </div>
+      <h3></h3>
+      <p class="url"></p>
+      <div class="link-card__actions">
+        <a target="_blank" rel="noopener noreferrer">Open</a>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
